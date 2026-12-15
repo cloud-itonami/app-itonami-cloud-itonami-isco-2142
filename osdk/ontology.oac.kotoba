@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2142
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitycivilengineeringisco2142.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2142")
+  (:iri-base "https://itonami.cloud/ns/community-civil-engineering-isco-2142#")
+
+  (class :community-civil-engineering-isco-2142/StructuralProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:community-civil-engineering-isco-2142/DomainGovernedArtifact])
+    (:primary-key :community-civil-engineering-isco-2142/entityId)
+    (:required [:community-civil-engineering-isco-2142/entityId :community-civil-engineering-isco-2142/proposalId :community-civil-engineering-isco-2142/title :community-civil-engineering-isco-2142/designDescription :community-civil-engineering-isco-2142/proposedMaterialGrade :community-civil-engineering-isco-2142/estimatedLoad :community-civil-engineering-isco-2142/submissionTimestamp])
+    (:invariant "utilization = load / registered allowable-capacity must not exceed 1.0")
+    (:meaning "Hard structural invariant"))
+
+  (class :community-civil-engineering-isco-2142/RegisteredStructure
+    (:extends [:kotoba/Resource])
+    (:implements [:community-civil-engineering-isco-2142/DomainGovernedArtifact])
+    (:primary-key :community-civil-engineering-isco-2142/entityId)
+    (:required [:community-civil-engineering-isco-2142/entityId :community-civil-engineering-isco-2142/structureId :community-civil-engineering-isco-2142/location :community-civil-engineering-isco-2142/allowableCapacity :community-civil-engineering-isco-2142/approvedGrades :community-civil-engineering-isco-2142/registrationTimestamp :community-civil-engineering-isco-2142/isActive])
+    (:invariant "the proposed grade must be a member of the structure's registered approved-grades set")
+    (:meaning "Hard structural invariant"))
+
+  (class :community-civil-engineering-isco-2142/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-civil-engineering-isco-2142/DomainGovernedArtifact])
+    (:primary-key :community-civil-engineering-isco-2142/entityId)
+    (:required [:community-civil-engineering-isco-2142/entityId :community-civil-engineering-isco-2142/decisionId :community-civil-engineering-isco-2142/outcome :community-civil-engineering-isco-2142/utilizationRatio :community-civil-engineering-isco-2142/gradeValid :community-civil-engineering-isco-2142/humanApprovalRequired :community-civil-engineering-isco-2142/decisionTimestamp])
+    (:invariant "physical execution is only permitted when the robotics gate is unlocked and all required technologies are satisfied")
+    (:meaning "Execution gate invariant"))
+
+  (class :community-civil-engineering-isco-2142/AdvisorAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-civil-engineering-isco-2142/DomainGovernedArtifact])
+    (:primary-key :community-civil-engineering-isco-2142/entityId)
+    (:required [:community-civil-engineering-isco-2142/entityId :community-civil-engineering-isco-2142/assessmentId :community-civil-engineering-isco-2142/recommendation :community-civil-engineering-isco-2142/riskScore :community-civil-engineering-isco-2142/complianceNotes :community-civil-engineering-isco-2142/assessmentTimestamp])
+    (:invariant "audit ledger entries are append-only and cannot be modified or deleted once recorded")
+    (:meaning "Ledger integrity invariant"))
+
+  (class :community-civil-engineering-isco-2142/RoboticsExecutionGate
+    (:extends [:kotoba/Resource])
+    (:implements [:community-civil-engineering-isco-2142/DomainGovernedArtifact])
+    (:primary-key :community-civil-engineering-isco-2142/entityId)
+    (:required [:community-civil-engineering-isco-2142/entityId :community-civil-engineering-isco-2142/gateId :community-civil-engineering-isco-2142/isUnlocked :community-civil-engineering-isco-2142/requiredTechnologies :community-civil-engineering-isco-2142/unlockTimestamp :community-civil-engineering-isco-2142/executionWindow])
+    (:invariant "decisions flagged as requiring human approval must pause the langgraph pipeline until explicit human confirmation")
+    (:meaning "Governance pipeline invariant"))
+
+  (class :community-civil-engineering-isco-2142/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-civil-engineering-isco-2142/DomainGovernedArtifact])
+    (:primary-key :community-civil-engineering-isco-2142/entityId)
+    (:required [:community-civil-engineering-isco-2142/entityId :community-civil-engineering-isco-2142/entryId :community-civil-engineering-isco-2142/eventType :community-civil-engineering-isco-2142/actorIdentity :community-civil-engineering-isco-2142/eventTimestamp :community-civil-engineering-isco-2142/payloadHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a state transition or decision in the governance pipeline."))
+
+  (relation :community-civil-engineering-isco-2142/proposalForStructure
+    (:from :community-civil-engineering-isco-2142/StructuralProposal)
+    (:to :community-civil-engineering-isco-2142/RegisteredStructure)
+    (:foreign-key :community-civil-engineering-isco-2142/entityId))
+
+  (relation :community-civil-engineering-isco-2142/decisionForProposal
+    (:from :community-civil-engineering-isco-2142/GovernanceDecision)
+    (:to :community-civil-engineering-isco-2142/StructuralProposal)
+    (:foreign-key :community-civil-engineering-isco-2142/entityId))
+
+  (relation :community-civil-engineering-isco-2142/assessmentForProposal
+    (:from :community-civil-engineering-isco-2142/AdvisorAssessment)
+    (:to :community-civil-engineering-isco-2142/StructuralProposal)
+    (:foreign-key :community-civil-engineering-isco-2142/entityId))
+
+  (relation :community-civil-engineering-isco-2142/gateForDecision
+    (:from :community-civil-engineering-isco-2142/RoboticsExecutionGate)
+    (:to :community-civil-engineering-isco-2142/GovernanceDecision)
+    (:foreign-key :community-civil-engineering-isco-2142/entityId))
+
+  (relation :community-civil-engineering-isco-2142/ledgerEntryForDecision
+    (:from :community-civil-engineering-isco-2142/AuditLedgerEntry)
+    (:to :community-civil-engineering-isco-2142/GovernanceDecision)
+    (:foreign-key :community-civil-engineering-isco-2142/entityId))
+
+  (action :community-civil-engineering-isco-2142/submit-structural-proposal
+    (:target :community-civil-engineering-isco-2142/StructuralProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new structural proposal and sets its status to pending for governance review."))
+
+  (action :community-civil-engineering-isco-2142/render-governance-decision
+    (:target :community-civil-engineering-isco-2142/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the governor pipeline decision logic (utilization check, grade membership check) and records the outcome."))
+
+  (action :community-civil-engineering-isco-2142/unlock-robotics-gate
+    (:target :community-civil-engineering-isco-2142/RoboticsExecutionGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Unlocks the robotics execution gate for a governance-approved decision, verifying all required technologies are satisfied."))
+
+  (action :community-civil-engineering-isco-2142/record-audit-entry
+    (:target :community-civil-engineering-isco-2142/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the ledger for a governance pipeline state transition."))
+
+  (action :community-civil-engineering-isco-2142/register-structure
+    (:target :community-civil-engineering-isco-2142/RegisteredStructure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new civil engineering structure with its allowable capacity and approved material grades."))
+
+)

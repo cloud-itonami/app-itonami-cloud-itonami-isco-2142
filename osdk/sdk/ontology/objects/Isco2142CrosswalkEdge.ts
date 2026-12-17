@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StructuralProposal } from './StructuralProposal.js';
+import type { Isco2142ConceptNode } from './Isco2142ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegisteredStructure {
+export namespace Isco2142CrosswalkEdge {
   export type PropertyKeys =
-    | 'allowableCapacity'
-    | 'approvedGrades'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'location'
-    | 'registrationTimestamp'
-    | 'structureId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposals: $SingleLinkAccessor<StructuralProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2142ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowableCapacity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allowableCapacity: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedGrades'
+     *   display name: 'ConceptNodeId'
      */
-    readonly approvedGrades: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace RegisteredStructure {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace RegisteredStructure {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Location'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly location: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StructureId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly structureId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace RegisteredStructure {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegisteredStructure, RegisteredStructure.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2142CrosswalkEdge, Isco2142CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegisteredStructure.Props = keyof RegisteredStructure.Props,
-  > = $Osdk.Instance<RegisteredStructure, OPTIONS, K>;
+    K extends keyof Isco2142CrosswalkEdge.Props = keyof Isco2142CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2142CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegisteredStructure.Props = keyof RegisteredStructure.Props,
+    K extends keyof Isco2142CrosswalkEdge.Props = keyof Isco2142CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegisteredStructure extends $ObjectTypeDefinition {
+export interface Isco2142CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegisteredStructure';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2142CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegisteredStructure.ObjectSet;
-    props: RegisteredStructure.Props;
-    linksType: RegisteredStructure.Links;
-    strictProps: RegisteredStructure.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegisteredStructure';
-    description: 'A civil engineering structure registered in the ontology with approved material grades and allowable capacity.';
-    displayName: 'Registered Structure';
+    objectSet: Isco2142CrosswalkEdge.ObjectSet;
+    props: Isco2142CrosswalkEdge.Props;
+    linksType: Isco2142CrosswalkEdge.Links;
+    strictProps: Isco2142CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2142CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2142 concepts to external registries.';
+    displayName: 'ISCO-2142 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface RegisteredStructure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<StructuralProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2142ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllowableCapacity'
+       *   display name: 'CanonicalTargetId'
        */
-      allowableCapacity: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedGrades'
+       *   display name: 'ConceptNodeId'
        */
-      approvedGrades: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface RegisteredStructure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface RegisteredStructure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Location'
+       *   display name: 'OntologyVerificationState'
        */
-      location: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StructureId'
+       *   display name: 'TargetConceptCode'
        */
-      structureId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface RegisteredStructure extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegisteredStructure';
+    rid: 'ri.Isco2142CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegisteredStructure = {
+export const Isco2142CrosswalkEdge = {
   type: 'object',
-  apiName: 'RegisteredStructure',
+  apiName: 'Isco2142CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegisteredStructure',
+    rid: 'ri.Isco2142CrosswalkEdge',
   },
-} satisfies RegisteredStructure & { internalDoNotUseMetadata: { rid: string } } as RegisteredStructure;
+} satisfies Isco2142CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2142CrosswalkEdge;

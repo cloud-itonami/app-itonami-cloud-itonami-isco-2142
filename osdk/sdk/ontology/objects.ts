@@ -1,6 +1,6 @@
-export { AdvisorAssessment } from './objects/AdvisorAssessment.js';
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { RegisteredStructure } from './objects/RegisteredStructure.js';
-export { RoboticsExecutionGate } from './objects/RoboticsExecutionGate.js';
-export { StructuralProposal } from './objects/StructuralProposal.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2142ConceptNode } from './objects/Isco2142ConceptNode.js';
+export { Isco2142CrosswalkEdge } from './objects/Isco2142CrosswalkEdge.js';
+export { Isco2142Receipt } from './objects/Isco2142Receipt.js';
+export { Isco2142SchemeEntry } from './objects/Isco2142SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
